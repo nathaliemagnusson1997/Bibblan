@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BIBBLAN</title>
+  <!-- title: Texten som visas i webbläsarens flik/tabb -->
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- link: Länkar till den externa CSS-filen som styr sidans utseende
+       rel="stylesheet": Anger att det är en stilmall
+       href="css/style.css": Sökvägen till CSS-filen (i mappen "css") -->
+</head>
+
+<body>
+<!-- body-taggen: Innehåller allt synligt innehåll på sidan -->
+
+<!-- ============================================
+     HEADER-SEKTION (Sidans huvud med titel)
+     ============================================ -->
+
+<header>
+
+  <h1>Bibblan</h1>
+  <!-- h1: Huvudrubrik (Heading 1) - den viktigaste rubriken på sidan -->
+</header>
+
+<!-- ============================================
+     KONTROLLPANEL (Sök- och filterfunktioner)
+     ============================================ -->
+
+<div class="controls">
+  <!-- div: Container-element som grupperar relaterat innehåll
+       class="controls": CSS-klass som används för styling i style.css -->
+
+  <!-- SÖKSEKTIONEN -->
+  <div class="search-section">
+    <!-- Innehåller sökfältet och sökknappen -->
+
+    <input type="text" id="search-input" placeholder="Sök titel eller författare (t.ex. Astrid Lindgren Pippi)">
+    <!-- input: Textfält där användaren kan skriva
+         type="text": Anger att det är ett vanligt textfält
+         id="search-input": Unikt ID som används i JavaScript för att hitta elementet
+         placeholder: Hjälptext som visas innan användaren skriver något -->
+
+    <button onclick="searchBooks()">Sök</button>
+    <!-- button: Klickbar knapp
+         onclick="searchBooks()": JavaScript-funktion som körs när knappen klickas
+         "Sök": Texten som visas på knappen -->
+  </div>
+
+  <!-- STATUSMEDDELANDE -->
+  <div id="status-msg"></div>
+  <!-- Tom div som fylls med JavaScript
+       Används för att visa meddelanden som "Söker...", "Inga resultat", etc.
+       id="status-msg": Unikt ID för att JavaScript ska kunna uppdatera innehållet -->
+
+  <!-- FILTERCONTAINER -->
+  <div id="filter-container" style="display: none;">
+    <!-- Container för genre-filtret
+         id="filter-container": Unikt ID för JavaScript
+         style="display: none;": Inline CSS som döljer elementet från början
+         JavaScript visar detta element när sökresultat finns -->
+
+    <label for="genre-select"><strong>Filtrera på genre:</strong></label><br>
+    <!-- label: Etikett för formulärelement (förklaring av vad dropdown-menyn gör)
+         for="genre-select": Kopplar labeln till select-elementet med id="genre-select"
+         strong: Gör texten fetstil
+         br: Radbrytning (line break) - nästa element hamnar på ny rad -->
+
+    <select id="genre-select" onchange="filterBooks()">
+      <!-- select: Dropdown-meny (rullgardinsmeny)
+           id="genre-select": Unikt ID för JavaScript
+           onchange="filterBooks()": JavaScript-funktion som körs när användaren väljer något -->
+
+      <option value="">Visa alla genrer</option>
+      <!-- option: Ett alternativ i dropdown-menyn
+           value="": Tomt värde = visa alla (inget filter)
+           Detta är standardvalet som visas först -->
+
+      <!-- Fler options läggs till dynamiskt av JavaScript när böcker har sökts -->
+    </select>
+
+    <p id="count-display"></p>
+    <!-- p: Paragraf-element (stycke)
+         id="count-display": JavaScript fyller denna med text som "Visar 50 av 150 träffar" -->
+  </div>
+</div>
+
+<!-- ============================================
+     RESULTATSEKTION (Här visas böckerna)
+     ============================================ -->
+
+<div id="results" class="book-list"></div>
+<!-- Tom div som fylls med bokresultat av JavaScript
+     id="results": Unikt ID som JavaScript använder för att lägga till bokkort
+     class="book-list": CSS-klass som styr grid-layouten för bokkorten -->
+
+<!-- ============================================
+     JAVASCRIPT-FIL (Sidans funktionalitet)
+     ============================================ -->
+
+<script src="js/app.js"></script>
+<!-- script: Länkar till den externa JavaScript-filen
+     src="js/app.js": Sökvägen till JavaScript-filen (i mappen "js")
+     Denna fil innehåller all logik för sökning, filtrering och visning av böcker
+
+     Placeras längst ner i body så att all HTML har laddats
+     innan JavaScript körs (annars kan JavaScript inte hitta elementen) -->
+</body>
+</html>
